@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jannat Dad | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#061024;
+      --panel:#0b1726;
+      --panel2:#101d2d;
+      --text:#eaf3ff;
+      --muted:#93a4ba;
+      --blue:#4da3ff;
+      --blue2:#2368ff;
+      --cyan:#7dd3fc;
+      --green:#22c55e;
+      --border:rgba(148,163,184,.18);
+      --glass:rgba(10,23,38,.74);
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      min-height:100vh;
+      font-family:Inter,system-ui,sans-serif;
+      color:var(--text);
+      background:#050b17;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:
+        radial-gradient(circle at 20% 20%,rgba(37,99,235,.35),transparent 30%),
+        radial-gradient(circle at 75% 15%,rgba(59,130,246,.22),transparent 28%),
+        radial-gradient(circle at 55% 75%,rgba(14,165,233,.14),transparent 35%),
+        linear-gradient(135deg,#061024,#101b3f 55%,#050b17);
+      z-index:-4;
+    }
+
+    body::after{
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image:
+        linear-gradient(rgba(148,163,184,.07) 1px, transparent 1px),
+        linear-gradient(90deg,rgba(148,163,184,.07) 1px, transparent 1px);
+      background-size:44px 44px;
+      z-index:-3;
+      mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,.2));
+    }
+
+    .network{
+      position:fixed;
+      inset:0;
+      background:
+        radial-gradient(circle at 16% 40%,rgba(77,163,255,.55) 0 2px,transparent 3px),
+        radial-gradient(circle at 28% 88%,rgba(77,163,255,.55) 0 2px,transparent 3px),
+        radial-gradient(circle at 47% 34%,rgba(77,163,255,.48) 0 2px,transparent 3px),
+        radial-gradient(circle at 62% 18%,rgba(77,163,255,.45) 0 2px,transparent 3px),
+        radial-gradient(circle at 72% 70%,rgba(77,163,255,.42) 0 2px,transparent 3px);
+      opacity:.45;
+      z-index:-2;
+      pointer-events:none;
+    }
+
+    .container{width:min(1200px,92%);margin:auto}
+
+    .topbar{
+      width:min(1200px,92%);
+      margin:28px auto 0;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+    }
+
+    .brand{display:flex;align-items:center;gap:14px}
+    .brand-icon{
+      width:48px;height:48px;border-radius:14px;
+      background:linear-gradient(135deg,#4da3ff,#2368ff);
+      display:grid;place-items:center;
+      box-shadow:0 18px 45px rgba(35,104,255,.28);
+    }
+    .monitor{
+      width:23px;height:16px;border:2px solid #fff;border-radius:4px;position:relative;
+    }
+    .monitor::after{content:"";position:absolute;width:12px;height:2px;background:#fff;left:4px;bottom:-7px;border-radius:4px}
+    .brand h1{font-size:26px;letter-spacing:-1px;line-height:1}
+    .brand p{font-size:12px;letter-spacing:5px;color:var(--muted);margin-top:7px;text-transform:uppercase}
+
+    .status-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+    .status{
+      border:1px solid var(--border);
+      background:rgba(15,27,46,.68);
+      color:#d8e7ff;
+      padding:10px 14px;
+      border-radius:10px;
+      font-size:13px;
+      font-weight:700;
+      backdrop-filter:blur(16px);
+    }
+    .status.green{color:#35e88b}
+    .status .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green);margin-right:8px}
+    .time{text-align:right;font-weight:800;letter-spacing:2px;color:#fff;font-size:18px}
+    .time small{display:block;color:var(--muted);font-size:12px;letter-spacing:.5px;margin-top:4px}
+
+    .side-social{
+      position:fixed;left:18px;top:42%;transform:translateY(-50%);
+      display:flex;flex-direction:column;gap:14px;z-index:10;
+    }
+    .side-social a{
+      width:48px;height:48px;border-radius:13px;
+      display:grid;place-items:center;
+      color:#b9d8ff;text-decoration:none;font-weight:800;
+      background:rgba(15,27,46,.72);
+      border:1px solid var(--border);
+      backdrop-filter:blur(14px);
+      transition:.25s ease;
+    }
+    .side-social a:hover{transform:translateX(5px);color:#fff;border-color:rgba(77,163,255,.45)}
+
+    .hero{
+      min-height:calc(100vh - 100px);
+      display:grid;grid-template-columns:1.08fr .92fr;
+      gap:52px;align-items:center;
+      padding:48px 0 80px;
+      position:relative;
+    }
+    .availability{
+      display:inline-flex;align-items:center;gap:12px;
+      padding:12px 20px;border-radius:999px;
+      background:rgba(10,23,38,.78);
+      border:1px solid rgba(77,163,255,.26);
+      box-shadow:0 0 28px rgba(77,163,255,.09);
+      color:#eaf3ff;font-weight:800;letter-spacing:4px;text-transform:uppercase;font-size:14px;
+      margin-bottom:36px;
+    }
+    .availability .star{color:#7dd3fc;font-size:20px}
+    .availability .pulse{width:10px;height:10px;border-radius:50%;background:#10b981;box-shadow:0 0 18px #10b981}
+
+    .hero-title{
+      font-size:clamp(54px,7.5vw,96px);
+      line-height:.93;letter-spacing:-4px;font-weight:900;margin-bottom:28px;
+      background:linear-gradient(90deg,#dbeafe 0%,#60a5fa 45%,#a5b4fc 90%);
+      -webkit-background-clip:text;color:transparent;
+    }
+    .terminal-word{
+      width:max-content;max-width:100%;
+      margin-bottom:34px;
+      padding:20px 28px;border-radius:22px;
+      background:#07111c;border:1px solid rgba(77,163,255,.22);
+      box-shadow:0 22px 60px rgba(0,0,0,.35);
+      color:#fff;font-size:42px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    }
+    .cursor{display:inline-block;width:3px;height:38px;background:#6aa9ff;margin-left:12px;animation:blink 1s infinite;vertical-align:-6px}
+    @keyframes blink{50%{opacity:0}}
+    .hero-text{max-width:780px;color:#d1dbec;font-size:19px;line-height:1.8;margin-bottom:34px}
+    .hero-text b{color:#8cc5ff}
+    .actions{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      min-width:150px;padding:17px 22px;border-radius:14px;
+      text-decoration:none;color:#fff;font-weight:800;font-size:15px;
+      transition:.25s ease;
+    }
+    .btn.primary{background:linear-gradient(135deg,#4da3ff,#2368ff);box-shadow:0 18px 45px rgba(35,104,255,.28)}
+    .btn.ghost{background:rgba(255,255,255,.07);border:1px solid var(--border);backdrop-filter:blur(16px)}
+    .btn:hover{transform:translateY(-3px)}
+
+    .feature-window{
+      border-radius:30px;
+      padding:28px;
+      background:rgba(5,16,27,.92);
+      border:1px solid rgba(148,163,184,.18);
+      box-shadow:25px 25px 0 rgba(15,23,42,.35),0 35px 90px rgba(0,0,0,.45);
+      min-height:430px;
+    }
+    .window-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(148,163,184,.16);padding-bottom:24px;margin-bottom:24px}
+    .window-head small{letter-spacing:7px;color:var(--muted);text-transform:uppercase;font-weight:700}
+    .window-head h3{font-size:24px;margin-top:14px}
+    .traffic span{display:inline-block;width:13px;height:13px;border-radius:50%;margin-left:8px}
+    .traffic span:nth-child(1){background:#ff6b6b}.traffic span:nth-child(2){background:#ffd166}.traffic span:nth-child(3){background:#51d88a}
+    .large-card{padding:25px;border-radius:20px;background:rgba(255,255,255,.055);border:1px solid rgba(148,163,184,.15);display:flex;gap:18px;align-items:flex-start;margin-bottom:18px}
+    .iconbox{width:54px;height:54px;flex:0 0 auto;border-radius:16px;display:grid;place-items:center;background:rgba(77,163,255,.13);border:1px solid rgba(77,163,255,.22);font-size:25px}
+    .large-card h4{font-size:19px;margin-bottom:10px}.large-card p{color:#b7c5d9;line-height:1.7}
+    .small-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}.small-card{padding:20px;border-radius:18px;background:rgba(255,255,255,.045);border:1px solid rgba(148,163,184,.14)}.small-card h4{margin-bottom:10px}.small-card p{color:#98a8bc;line-height:1.6;font-size:14px}
+
+    section{padding:86px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}.section-head h2{font-size:44px;letter-spacing:-2px}.section-head p{max-width:640px;color:#9fb0c6;line-height:1.7}
+    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{padding:24px;border-radius:22px;background:rgba(15,27,46,.72);border:1px solid var(--border);backdrop-filter:blur(18px);transition:.25s ease}.card:hover{transform:translateY(-6px);border-color:rgba(77,163,255,.42)}.card h3{font-size:20px;margin-bottom:12px}.card p{color:#aebed2;line-height:1.65;font-size:14px}
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.project-card{min-height:315px;display:flex;flex-direction:column;justify-content:space-between}.project-top{height:118px;border-radius:18px;background:linear-gradient(135deg,rgba(77,163,255,.28),rgba(124,58,237,.18));border:1px solid rgba(77,163,255,.18);display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-size:42px}.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.tag{font-size:12px;padding:7px 10px;border-radius:999px;background:rgba(77,163,255,.1);border:1px solid rgba(77,163,255,.16);color:#bfdbfe}
+    .contact-panel{padding:34px;border-radius:28px;background:linear-gradient(135deg,rgba(77,163,255,.14),rgba(124,58,237,.12),rgba(16,185,129,.08));border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}.contact-panel h2{font-size:38px;margin-bottom:10px}.contact-panel p{color:#aebed2;line-height:1.7}
+    .dock{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:12px;padding:14px 18px;border-radius:22px;background:rgba(8,18,31,.86);border:1px solid var(--border);backdrop-filter:blur(18px);box-shadow:0 20px 60px rgba(0,0,0,.35);z-index:20}.dock a{width:56px;height:56px;border-radius:15px;background:rgba(255,255,255,.06);border:1px solid rgba(148,163,184,.14);display:grid;place-items:center;color:#b9d8ff;text-decoration:none;font-size:22px;transition:.25s}.dock a:hover{transform:translateY(-5px);color:#fff;border-color:rgba(77,163,255,.45)}
+    footer{padding:45px 0 110px;text-align:center;color:#728197}
+
+    @media(max-width:1000px){.hero{grid-template-columns:1fr}.side-social,.status-row{display:none}.grid-4{grid-template-columns:repeat(2,1fr)}.projects{grid-template-columns:1fr}.hero-title{letter-spacing:-2px}.feature-window{box-shadow:0 35px 90px rgba(0,0,0,.45)}}
+    @media(max-width:640px){.topbar{align-items:flex-start}.brand h1{font-size:22px}.brand p{letter-spacing:3px}.hero-title{font-size:52px}.terminal-word{font-size:30px}.grid-4,.small-cards{grid-template-columns:1fr}.dock a{width:48px;height:48px}.dock{gap:8px;padding:10px}.section-head{display:block}.section-head h2{font-size:34px;margin-bottom:12px}}
+  </style>
+</head>
+<body>
+  <div class="network"></div>
+
+  <div class="side-social">
+    <a href="https://github.com/jannatdad123" target="_blank">GH</a>
+    <a href="https://www.linkedin.com/in/jannat-dad-014a22273/" target="_blank">in</a>
+    <a href="mailto:jannatdad63@gmail.com">✉</a>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon"><div class="monitor"></div></div>
+      <div>
+        <h1>Jannat's Portfolio</h1>
+        <p>Computer Science Student</p>
+      </div>
+    </div>
+    <div class="status-row">
+      <div class="status green"><span class="dot"></span>Online</div>
+      <div class="status">Available</div>
+      <div class="time"><span id="clock">00:00:00</span><small>Portfolio</small></div>
+    </div>
+  </header>
+
+  <main class="container hero" id="home">
+    <div>
+      <div class="availability"><span class="star">✧</span> Available for Learning Opportunities <span class="pulse"></span></div>
+      <h1 class="hero-title">Jannat Dad</h1>
+      <div class="terminal-word">&gt; <span id="typeText">Flutter</span><span class="cursor"></span></div>
+      <p class="hero-text">Building practical beginner-level software projects with <b>Flutter</b> and <b>Python</b>. I focus on clean project presentation, problem solving, and continuous learning through academic and personal work.</p>
+      <div class="actions">
+        <a href="#projects" class="btn primary">View My Work →</a>
+        <a href="mailto:jannatdad63@gmail.com" class="btn ghost">Contact Me</a>
+      </div>
+    </div>
+
+    <div class="feature-window">
+      <div class="window-head">
+        <div><small>Focus Area</small><h3>Project Portfolio</h3></div>
+        <div class="traffic"><span></span><span></span><span></span></div>
+      </div>
+      <div class="large-card">
+        <div class="iconbox">📱</div>
+        <div><h4>Mobile & Desktop Projects</h4><p>Developing beginner-friendly applications with Flutter, Python, Tkinter, local storage, and simple interactive interfaces.</p></div>
+      </div>
+      <div class="small-cards">
+        <div class="small-card"><h4>Flutter</h4><p>Expense tracker app with local storage and clean UI.</p></div>
+        <div class="small-card"><h4>Python</h4><p>Desktop GUI app with image and sound features.</p></div>
+      </div>
+    </div>
+  </main>
+
+  <section class="container" id="skills">
+    <div class="section-head">
+      <h2>Skills</h2>
+      <p>Technologies I am practicing through academic projects, personal learning, and GitHub portfolio building.</p>
+    </div>
+    <div class="grid-4">
+      <div class="card"><h3>Python</h3><p>OOP concepts, Tkinter GUI, CSV handling, and beginner applications.</p></div>
+      <div class="card"><h3>Flutter</h3><p>Mobile UI, forms, navigation, local storage, and app structure.</p></div>
+      <div class="card"><h3>Dart</h3><p>Flutter application logic and clean component-based screens.</p></div>
+      <div class="card"><h3>GitHub</h3><p>Repository setup, README writing, project publishing, and portfolio presentation.</p></div>
+    </div>
+  </section>
+
+  <section class="container" id="projects">
+    <div class="section-head">
+      <h2>Projects</h2>
+      <p>Selected projects with working code, screenshots, and GitHub repositories.</p>
+    </div>
+    <div class="projects">
+      <div class="card project-card">
+        <div>
+          <div class="project-top">💸</div>
+          <h3>SpendWise – Expense Tracker</h3>
+          <p>A Flutter-based mobile expense tracker built with Hive local storage for adding, editing, deleting, and categorizing daily expenses.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Hive</span></div>
+        </div>
+        <a class="btn primary" href="https://github.com/jannatdad123/spendwise" target="_blank">Open GitHub →</a>
+      </div>
+      <div class="card project-card">
+        <div>
+          <div class="project-top">🦁</div>
+          <h3>Wild Adventure – Animal Explorer</h3>
+          <p>A Python Tkinter desktop application featuring signup/login, animal categories, image viewing, and sound playback.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Tkinter</span><span class="tag">Pygame</span></div>
+        </div>
+        <a class="btn primary" href="https://github.com/jannatdad123/wild-adventure-animal-explorer" target="_blank">Open GitHub →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="contact">
+    <div class="contact-panel">
+      <div>
+        <h2>Let's connect</h2>
+        <p>Open to beginner-friendly internships, trainee roles, and learning opportunities in software development.</p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="mailto:jannatdad63@gmail.com">Email Me</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/jannat-dad-014a22273/" target="_blank">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/jannatdad123" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="dock">
+    <a href="#home">⌂</a>
+    <a href="#skills">⚙</a>
+    <a href="#projects">▣</a>
+    <a href="#contact">✉</a>
+  </div>
+
+  <footer>© 2026 Jannat Dad. Built with HTML, CSS & JavaScript.</footer>
+
+  <script>
+    const words = ["Flutter", "Python", "Projects", "GitHub", "Learning"];
+    let wordIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+    const typeText = document.getElementById("typeText");
+
+    function typeLoop(){
+      const word = words[wordIndex];
+      if(!deleting){
+        typeText.textContent = word.slice(0, charIndex + 1);
+        charIndex++;
+        if(charIndex === word.length){ deleting = true; setTimeout(typeLoop, 1100); return; }
+      }else{
+        typeText.textContent = word.slice(0, charIndex - 1);
+        charIndex--;
+        if(charIndex === 0){ deleting = false; wordIndex = (wordIndex + 1) % words.length; }
+      }
+      setTimeout(typeLoop, deleting ? 65 : 105);
+    }
+    typeLoop();
+
+    function updateClock(){
+      const now = new Date();
+      const time = now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+      document.getElementById('clock').textContent = time;
+    }
+    updateClock();
+    setInterval(updateClock,1000);
+  </script>
+</body>
+</html>
