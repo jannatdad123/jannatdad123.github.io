@@ -190,8 +190,9 @@
     .large-card h4{font-size:19px;margin-bottom:10px}.large-card p{color:#b7c5d9;line-height:1.7}
     .small-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}.small-card{padding:20px;border-radius:18px;background:rgba(255,255,255,.045);border:1px solid rgba(148,163,184,.14)}.small-card h4{margin-bottom:10px}.small-card p{color:#98a8bc;line-height:1.6;font-size:14px}
 
-    section{padding:86px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}.section-head h2{font-size:44px;letter-spacing:-2px}.section-head p{max-width:640px;color:#9fb0c6;line-height:1.7}
-    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{padding:24px;border-radius:22px;background:rgba(15,27,46,.72);border:1px solid var(--border);backdrop-filter:blur(18px);transition:.25s ease}.card:hover{transform:translateY(-6px);border-color:rgba(77,163,255,.42)}.card h3{font-size:20px;margin-bottom:12px}.card p{color:#aebed2;line-height:1.65;font-size:14px}
+    section{padding:86px 0}section.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}.section-head h2{font-size:44px;letter-spacing:-2px}.section-head p{max-width:640px;color:#9fb0c6;line-height:1.7}
+    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .card{padding:24px;border-radius:22px;background:rgba(15,27,46,.72);border:1px solid var(--border);backdrop-filter:blur(18px);transition:.25s ease}.card:hover{transform:translateY(-6px);border-color:rgba(77,163,255,.42)}.card h3{font-size:20px;margin-bottom:12px}.card p{color:#aebed2;line-height:1.65;font-size:14px}
     .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.project-card{min-height:315px;display:flex;flex-direction:column;justify-content:space-between}.project-top{height:118px;border-radius:18px;background:linear-gradient(135deg,rgba(77,163,255,.28),rgba(124,58,237,.18));border:1px solid rgba(77,163,255,.18);display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-size:42px}.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.tag{font-size:12px;padding:7px 10px;border-radius:999px;background:rgba(77,163,255,.1);border:1px solid rgba(77,163,255,.16);color:#bfdbfe}
     .contact-panel{padding:34px;border-radius:28px;background:linear-gradient(135deg,rgba(77,163,255,.14),rgba(124,58,237,.12),rgba(16,185,129,.08));border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}.contact-panel h2{font-size:38px;margin-bottom:10px}.contact-panel p{color:#aebed2;line-height:1.7}
     .dock{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:12px;padding:14px 18px;border-radius:22px;background:rgba(8,18,31,.86);border:1px solid var(--border);backdrop-filter:blur(18px);box-shadow:0 20px 60px rgba(0,0,0,.35);z-index:20}.dock a{width:56px;height:56px;border-radius:15px;background:rgba(255,255,255,.06);border:1px solid rgba(148,163,184,.14);display:grid;place-items:center;color:#b9d8ff;text-decoration:none;font-size:22px;transition:.25s}.dock a:hover{transform:translateY(-5px);color:#fff;border-color:rgba(77,163,255,.45)}
@@ -204,9 +205,10 @@
 <body>
   <div class="network"></div>
 
+  <!-- Side Social Panel with correct LinkedIn -->
   <div class="side-social">
     <a href="https://github.com/jannatdad123" target="_blank">GH</a>
-    <a href="https://www.linkedin.com/in/jannat-dad-014a22273/" target="_blank">in</a>
+    <a href="https://linkedin.com/in/jannatdad" target="_blank">in</a>
     <a href="mailto:jannatdad63@gmail.com">✉</a>
   </div>
 
@@ -215,7 +217,7 @@
       <div class="brand-icon"><div class="monitor"></div></div>
       <div>
         <h1>Jannat's Portfolio</h1>
-        <p>Computer Science Student</p>
+        <p>CS Student</p>
       </div>
     </div>
     <div class="status-row">
@@ -227,10 +229,10 @@
 
   <main class="container hero" id="home">
     <div>
-      <div class="availability"><span class="star">✧</span> Available for Learning Opportunities <span class="pulse"></span></div>
+      <div class="availability"><span class="star">✧</span> Available for Opportunities <span class="pulse"></span></div>
       <h1 class="hero-title">Jannat Dad</h1>
       <div class="terminal-word">&gt; <span id="typeText">Flutter</span><span class="cursor"></span></div>
-      <p class="hero-text">Building practical beginner-level software projects with <b>Flutter</b> and <b>Python</b>. I focus on clean project presentation, problem solving, and continuous learning through academic and personal work.</p>
+      <p class="hero-text">Building practical, functional software projects with <b>Flutter</b> and <b>Python</b>. I focus on clean project presentation, structured problem solving, and continuous growth through academic and personal development.</p>
       <div class="actions">
         <a href="#projects" class="btn primary">View My Work →</a>
         <a href="mailto:jannatdad63@gmail.com" class="btn ghost">Contact Me</a>
@@ -244,7 +246,7 @@
       </div>
       <div class="large-card">
         <div class="iconbox">📱</div>
-        <div><h4>Mobile & Desktop Projects</h4><p>Developing beginner-friendly applications with Flutter, Python, Tkinter, local storage, and simple interactive interfaces.</p></div>
+        <div><h4>Mobile & Desktop Projects</h4><p>Developing practical cross-platform applications featuring secure state management, local database storage, and clean interactive user interfaces.</p></div>
       </div>
       <div class="small-cards">
         <div class="small-card"><h4>Flutter</h4><p>Expense tracker app with local storage and clean UI.</p></div>
@@ -253,23 +255,37 @@
     </div>
   </main>
 
+  <!-- Professional Skills Section with Database Systems Included -->
   <section class="container" id="skills">
     <div class="section-head">
       <h2>Skills</h2>
-      <p>Technologies I am practicing through academic projects, personal learning, and GitHub portfolio building.</p>
+      <p>Core technologies and computer science competencies utilized to build scalable, high-performance software systems.</p>
     </div>
     <div class="grid-4">
-      <div class="card"><h3>Python</h3><p>OOP concepts, Tkinter GUI, CSV handling, and beginner applications.</p></div>
-      <div class="card"><h3>Flutter</h3><p>Mobile UI, forms, navigation, local storage, and app structure.</p></div>
-      <div class="card"><h3>Dart</h3><p>Flutter application logic and clean component-based screens.</p></div>
-      <div class="card"><h3>GitHub</h3><p>Repository setup, README writing, project publishing, and portfolio presentation.</p></div>
+      <div class="card">
+        <h3>Flutter & Dart</h3>
+        <p>Cross-platform mobile UI engineering, state management, forms validation, navigation routers, and local data persistence (Hive).</p>
+      </div>
+      <div class="card">
+        <h3>Python & GUI</h3>
+        <p>Object-Oriented Programming (OOP), Tkinter architectures, CSV file handling, and multimedia logic integration using Pygame.</p>
+      </div>
+      <div class="card">
+        <h3>Database Systems</h3>
+        <p>Relational database design (SQL), query optimization, entity-relationship modeling (ERD), and local/cloud storage integration.</p>
+      </div>
+      <div class="card">
+        <h3>Version Control & Tools</h3>
+        <p>Git, GitHub ecosystem, writing professional repository documentation (README), debugging, and environment setup.</p>
+      </div>
     </div>
   </section>
 
+  <!-- Projects Section -->
   <section class="container" id="projects">
     <div class="section-head">
       <h2>Projects</h2>
-      <p>Selected projects with working code, screenshots, and GitHub repositories.</p>
+      <p>Selected professional-grade repositories complete with robust logic structures and local persistence modules.</p>
     </div>
     <div class="projects">
       <div class="card project-card">
@@ -297,11 +313,11 @@
     <div class="contact-panel">
       <div>
         <h2>Let's connect</h2>
-        <p>Open to beginner-friendly internships, trainee roles, and learning opportunities in software development.</p>
+        <p>Open to software engineering internships, graduate trainee tracks, and high-impact development roles.</p>
       </div>
       <div class="actions">
         <a class="btn primary" href="mailto:jannatdad63@gmail.com">Email Me</a>
-        <a class="btn ghost" href="https://www.linkedin.com/in/jannat-dad-014a22273/" target="_blank">LinkedIn</a>
+        <a class="btn ghost" href="https://linkedin.com/in/jannatdad" target="_blank">LinkedIn</a>
         <a class="btn ghost" href="https://github.com/jannatdad123" target="_blank">GitHub</a>
       </div>
     </div>
@@ -317,7 +333,8 @@
   <footer>© 2026 Jannat Dad. Built with HTML, CSS & JavaScript.</footer>
 
   <script>
-    const words = ["Flutter", "Python", "Projects", "GitHub", "Learning"];
+    // Updated clean array without informal/standalone tool names
+    const words = ["Flutter", "Python", "Dart", "Mobile UI", "App Dev"];
     let wordIndex = 0;
     let charIndex = 0;
     let deleting = false;
